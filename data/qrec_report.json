@@ -1,0 +1,123 @@
+{
+ "live_raw": 248336,
+ "live_drop_system_or_host": 50394,
+ "live_drop_empty_or_emoji": 16308,
+ "live_tanya_default_show_requests": 24885,
+ "live_drop_spam": 67955,
+ "live_drop_duplicate": 3396,
+ "live_drop_no_product": 100,
+ "live_link_methods": {
+  "pinned_at_time": 68418,
+  "bag_number": 10098,
+  "product_card": 6782
+ },
+ "live_clean": 85298,
+ "private_raw": 68289,
+ "private_drop_seller": 21259,
+ "private_drop_no_product": 4811,
+ "private_drop_empty": 17950,
+ "private_drop_duplicate": 0,
+ "private_clean": 24269,
+ "messages_drop_unknown_item": 0,
+ "orders_drop_duplicate": 0,
+ "orders_drop_cancelled": 502,
+ "atc_drop_duplicate": 1,
+ "extract_messages_with_question": 87460,
+ "extract_question_rate": 0.7982,
+ "extract_unmapped_questions": 3652,
+ "asks_dedup_repeated_in_conversation": 457,
+ "asks_usable_for_outcomes": 0.2296,
+ "asks": 89575,
+ "asks_answered_rate": 0.6886,
+ "asks_atc_rate": 0.385,
+ "asks_order_rate": 0.1888,
+ "asks_already_answered_by_listing": 0.544,
+ "graph": {
+  "question_nodes": 47,
+  "product_nodes": 100,
+  "segment_nodes": 18,
+  "product_question": 1047,
+  "category_question": 287,
+  "segment_question": 846,
+  "transitions": 9925,
+  "user_segments": 96975
+ },
+ "eval_holdout": {
+  "first_question": {
+   "engine": 0.4855,
+   "category_popularity": 0.4241,
+   "global_popularity": 0.3783,
+   "n": 13377
+  },
+  "followup": {
+   "engine": 0.6196,
+   "popularity_only": 0.5455,
+   "n": 4198
+  }
+ },
+ "eval_truth_recovery": {
+  "order_uplift_rank_corr": 0.639,
+  "atc_uplift_rank_corr": 0.532,
+  "questions_compared": 40,
+  "value_captured_pct": {
+   "impact": 90.5,
+   "popularity": 52.7
+  },
+  "segment_ask_preferences": {
+   "stage:new": {
+    "planted": [
+     "cod",
+     "garansi",
+     "original",
+     "retur"
+    ],
+    "recovered_in_top": [
+     "cod",
+     "original",
+     "retur"
+    ]
+   },
+   "price:budget": {
+    "planted": [
+     "cod",
+     "ongkir",
+     "voucher"
+    ],
+    "recovered_in_top": [
+     "cod",
+     "ongkir",
+     "voucher"
+    ]
+   },
+   "price:premium": {
+    "planted": [
+     "garansi",
+     "original"
+    ],
+    "recovered_in_top": [
+     "garansi",
+     "original"
+    ]
+   },
+   "stage:loyal": {
+    "planted": [
+     "fit",
+     "stok",
+     "ukuran"
+    ],
+    "recovered_in_top": [
+     "fit",
+     "stok",
+     "ukuran"
+    ]
+   }
+  }
+ },
+ "quality_gates": {
+  "asks": true,
+  "products_with_asks": true,
+  "first_question_hit3": true
+ },
+ "runtime_s": 40.4,
+ "version": "v20261209-175510-254"
+}

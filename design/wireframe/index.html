@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Shopping Question Chips Wireframe</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--brand:#6D28D9;--brand-soft:#F5F3FF;--ok:#16a34a;--dark:#111827}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f14;--card:#161b22;--ink:#e6edf3;--mute:#9aa4b2;--line:#2a313c;--brand-soft:#2a1814;--dark:#000}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:16px;max-width:900px;margin:0 auto}
+h1{font-size:18px;margin:0 0 4px}
+header p{margin:0;color:var(--mute)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px}
+.panel h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;text-align:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;cursor:pointer}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- phones (shared) ---------- */
+.phone{position:relative;width:360px;max-width:100%;height:740px;margin:0 auto;border-radius:28px;overflow:hidden;background:#222;border:6px solid #111;color:#fff;font-size:13px}
+.video{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#c9a27a 0%,#8a5a3c 55%,#4a2c1c 100%)}
+.cv{position:absolute;inset:0;width:100%;height:100%}
+.speech{position:absolute;left:99px;top:284px;width:150px;transform:translateY(-100%) scale(.92);background:#fff;color:#222;border-radius:14px;padding:7px 10px;font-size:12px;line-height:1.3;box-shadow:0 3px 10px #0005;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:1;font-weight:600}
+.speech.show{opacity:1;transform:translateY(-100%) scale(1)}
+.speech::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.video .ph{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:11px;letter-spacing:.2em;opacity:.5}
+.layer{position:absolute;left:0;right:0}
+.row1{top:10px;padding:0 10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;text-shadow:0 1px 3px #0008}
+.x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0005;font-size:14px}
+.row2{top:44px;padding:0 10px;display:flex;gap:6px;align-items:center}
+.hostpill{display:flex;align-items:center;gap:6px;background:#0006;border-radius:99px;padding:3px 6px 3px 3px;max-width:150px}
+.av{width:30px;height:30px;border-radius:50%;background:#fff;color:#c1121f;font-weight:900;font-size:9px;display:grid;place-items:center;flex:none}
+.hostpill .n{font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+.hostpill .v{font-size:10px;opacity:.9}
+.follow{background:var(--brand);border-radius:99px;padding:5px 9px;font-weight:700;font-size:12px;white-space:nowrap}
+.other{margin-left:auto;background:#0006;border-radius:99px;padding:5px 8px;font-size:10px;white-space:nowrap}
+.row3{top:84px;padding:0 10px}
+.rank{display:inline-block;background:#0006;border-radius:99px;padding:4px 10px;font-size:11px}
+.pincard{position:absolute;left:10px;top:122px;width:104px;background:#fff;color:#222;border-radius:8px;overflow:hidden;animation:pop .35s;box-shadow:0 2px 8px #0005}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.pincard .th{height:94px;position:relative;display:grid;place-items:center;font-size:40px}
+.pincard .no{position:absolute;left:0;top:0;background:#0008;color:#fff;font-size:10px;padding:1px 6px;border-bottom-right-radius:6px}
+.pincard .dc{position:absolute;right:0;top:0;background:#EDE9FE;color:var(--brand);font-size:10px;font-weight:700;padding:1px 4px}
+.pincard .bd{position:absolute;left:0;right:0;bottom:0;background:var(--brand);color:#fff;font-size:9px;font-weight:700;padding:1px 4px}
+.pincard .tg{color:#d68a00;font-weight:600;font-size:11px;padding:3px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pincard .pr{color:var(--brand);font-weight:700;font-size:12px;padding:0 6px 4px}
+.pincard .by{margin:0 5px 5px;display:block;width:calc(100% - 10px);background:var(--brand);color:#fff;border:0;border-radius:6px;padding:5px;font-weight:700;cursor:pointer}
+.pincard .live-tag{background:#16a34a;color:#fff;font-size:10px;font-weight:700;text-align:center;padding:2px}
+.misi{position:absolute;right:10px;top:146px;width:116px;background:#d68a00cc;border-radius:8px;padding:5px;text-align:center;font-size:10px}
+.misi b{display:block;font-size:12px}
+.misi div{background:#fff;color:#c1121f;border-radius:5px;margin-top:3px;padding:3px;font-weight:700}
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:8px 10px 10px;background:linear-gradient(transparent,#000a 35%)}
+.welcome{display:inline-flex;align-items:center;gap:6px;background:#0006;border-radius:99px;padding:3px 10px 3px 4px;font-weight:600;margin-bottom:4px}
+.welcome i{background:#f5a623;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-style:normal;font-size:11px}
+.chat{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.bub{background:#0007;border-radius:10px;padding:4px 8px;max-width:88%;line-height:1.3}
+.bub b{opacity:.85;font-weight:600}
+.bub .ref{color:#ffd37a}
+.bub.me{background:#6D28D9cc}
+.bub.sys{background:#16a34acc}
+.bub.q{background:#b8860bcc}
+.bar{display:flex;gap:6px;align-items:center;margin-top:6px}
+.bag{position:relative;width:42px;height:42px;border-radius:8px;background:var(--brand);display:grid;place-items:center;font-weight:700;font-size:12px;cursor:pointer;flex:none}
+.bag small{display:block;font-size:10px;line-height:1}
+.bag .badge{position:absolute;right:-5px;top:-5px;background:#fff;color:var(--brand);border-radius:99px;min-width:18px;height:18px;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.cin{flex:1;min-width:0;background:#0006;border:0;border-radius:99px;padding:10px 12px;color:#fff;font:inherit;outline:none}
+.cin::placeholder{color:#ffffffaa}
+.ib{width:38px;height:38px;border-radius:50%;background:#0006;display:grid;place-items:center;flex:none;cursor:pointer;font-size:15px}
+.heart{position:relative}
+.heart small{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#0007;border-radius:99px;padding:0 6px;font-size:10px}
+.toast{position:absolute;left:10px;right:10px;top:50%;background:#16a34a;border-radius:10px;padding:8px 12px;text-align:center;font-weight:600;animation:pop .3s;z-index:9}
+
+/* ---------- question card (buyer): compact option list, every question fully visible ---------- */
+.qc{background:#000b;border:1px solid #fff3;border-radius:12px;padding:6px;margin-bottom:2px;animation:pop .3s}
+.qh{display:flex;align-items:center;justify-content:space-between;padding:0 4px 4px;font-size:11px;color:#ffffffcc}
+.qx{background:none;border:0;color:#fff;opacity:.8;font-size:13px;cursor:pointer;padding:0 4px}
+.qrow{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;border:0;background:#ffffff14;color:#fff;border-radius:8px;padding:6px 8px;margin-top:3px;font:inherit;font-size:12.5px;line-height:1.25;cursor:pointer}
+.qrow:hover,.qrow:active{background:#6D28D9cc}
+.qrow .n{flex:none;min-width:17px;height:17px;border-radius:50%;background:#ffffff30;font-size:10px;display:grid;place-items:center}
+.qrow.more{background:none;border:1px dashed #fff5;opacity:.9}
+.qt{height:2px;background:#fff2;border-radius:2px;margin-top:5px;overflow:hidden}
+.qt i{display:block;height:100%;background:#ffd37a}
+.cd{font-size:10.5px;color:#fff;opacity:.85;margin-bottom:2px;padding:0 4px}
+.cd .qt{margin-top:3px}
+
+/* ---------- sheets ---------- */
+.scrim{position:absolute;inset:0;background:#0007;z-index:5;display:none}
+.scrim.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#222;border-radius:16px 16px 0 0;z-index:6;transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+#prodSheet,#hostSheet,#qSheet{top:150px}
+.sh-head{padding:10px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee}
+.sh-head .t{flex:1;min-width:0}.sh-head b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mall{background:#c1121f;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:700}
+.sh-head .ic{font-size:18px;cursor:pointer;padding:0 4px}
+.vch{display:flex;gap:8px;padding:8px 12px;overflow:hidden}
+.vc{flex:none;width:150px;border:1px solid #cdeee8;background:#effaf7;border-radius:8px;padding:6px 8px;font-size:11px}
+.vc.o{background:#EDE9FE;border-color:#C4B5FD}
+.vc b{display:block;font-size:12px}
+.tabs{display:flex;gap:6px;padding:4px 12px 8px;overflow:hidden;border-bottom:1px solid #eee}
+.tab{flex:none;padding:5px 10px;border-radius:8px;background:#f2f2f2;font-size:12px}
+.tab.on{background:#fff;border:1px solid var(--brand);color:var(--brand)}
+.plist{overflow:auto;flex:1;padding:8px 12px}
+.prow{display:flex;gap:10px;padding:8px;border-radius:10px;margin-bottom:6px}
+.prow.hl{background:#F5F3FF}
+.thumb{position:relative;width:84px;height:84px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.thumb .no{position:absolute;left:0;top:0;background:#0008;color:#fff;font-size:10px;padding:1px 6px;border-bottom-right-radius:6px}
+.thumb .dc{position:absolute;right:0;top:0;background:#EDE9FE;color:var(--brand);font-size:10px;font-weight:700;padding:1px 4px}
+.thumb .ov{position:absolute;left:6px;right:6px;bottom:5px;background:#fffd;border:0;border-radius:99px;font:inherit;font-weight:700;font-size:11px;padding:3px 0;color:#222;cursor:pointer}
+.thumb .ov.on{background:#0009;color:#fff;left:0;right:0;bottom:0;border-radius:0}
+.pinfo{flex:1;min-width:0}
+.pname{font-weight:600;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0;font-size:10px}
+.tg1{background:var(--brand);color:#fff;font-weight:800;padding:0 4px;border-radius:3px}
+.tg3{color:#d68a00}
+.price{color:var(--brand);font-weight:800;font-size:15px}
+.price s{color:#999;font-weight:400;font-size:11px;margin-left:4px}
+.pb{display:flex;gap:6px;margin-top:4px}
+.pb .c{width:34px;height:30px;border-radius:6px;background:#EDE9FE;display:grid;place-items:center;cursor:pointer}
+.pb .b{flex:1;background:var(--brand);color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer;padding:6px}
+#tanyaSheet{padding:14px 12px 14px}
+.tmini{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.tmini .thumb{width:54px;height:54px;font-size:24px}
+.tin{display:flex;gap:8px;align-items:center;margin-top:10px}
+.tin input{flex:1;background:#f2f2f2;border:0;border-radius:8px;padding:12px;font:inherit;outline:none;color:#222}
+.send{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:16px}
+.tq .lab{font-size:11px;color:#777;margin-bottom:2px}
+.tq .qrow{background:#f6f6f6;color:#222;border:1px solid #eee}
+.tq .qrow .n{background:#e6e6e6}
+.tq .qrow:hover,.tq .qrow:active{background:#F5F3FF;border-color:var(--brand)}
+
+/* ---------- host phone ---------- */
+.hq{background:#000c;border:1px solid #fff3;border-radius:14px;padding:8px;animation:pop .3s}
+.hq .hh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:0 2px 4px}
+.hq .hh span{font-weight:400;opacity:.8;font-size:11px}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:center;background:#ffffff14;border-radius:10px;padding:5px 8px;margin-top:3px}
+.hrow .lb{font-weight:700;font-size:13px}
+.hrow .lb em{font-style:normal;background:var(--brand);border-radius:99px;font-size:11px;padding:1px 7px;margin-left:6px}
+.hrow .an{grid-column:1/2;font-size:11.5px;color:#9be7a8}
+.hrow .ok{grid-row:1/3;grid-column:2/3;flex:none;background:#16a34a;border:0;color:#fff;border-radius:99px;width:32px;height:32px;font-size:15px;cursor:pointer}
+.hqs{max-height:268px;overflow-y:auto;scrollbar-width:thin}
+.grp{border-top:1px solid #fff2;padding-top:5px;margin-top:5px}
+.grp:first-child{border-top:0;margin-top:0;padding-top:0}
+.gh{display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.ge{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:15px;flex:none}
+.gn{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{background:#16a34a;border-radius:99px;font-size:9.5px;font-weight:800;padding:2px 7px;white-space:nowrap}
+.gp{background:var(--brand);border:0;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.gl{font-size:11.5px;opacity:.92;padding:1px 0 1px 33px;line-height:1.35}
+.gmore{width:100%;background:none;border:1px dashed #fff5;color:#fff;border-radius:8px;padding:5px;margin-top:6px;font:inherit;font-size:11.5px;cursor:pointer}
+.hrow .who{grid-column:1/2;font-size:11px;color:#ffd37a;line-height:1.3}
+.an2{color:#9be7a8}
+.hrow.cust .lb{font-weight:600;font-size:13px}
+.tick{background:#000b;border:1px solid #fff3;border-radius:99px;padding:7px 12px;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px;animation:pop .3s}
+.tick span{color:#ffd37a;margin-left:4px}
+.seg2{display:flex;gap:6px;padding:8px 12px 0}
+.seg2 button{flex:1;border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px;font:inherit;color:#222;cursor:pointer}
+.seg2 button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.qr{border:1px solid #eee;border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff}
+.qr.open{border-color:var(--brand)}
+.qm{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.qt2{font-weight:600;font-size:13px;color:#222}
+.qc2{font-size:12px;color:#777;white-space:nowrap}
+.qc2 b{color:var(--brand);font-size:14px}
+.qd{margin-top:6px;border-top:1px dashed #eee;padding-top:6px}
+.qdl{display:flex;align-items:center;gap:6px;font-size:12px;color:#444;padding:3px 0}
+.qdl span{flex:1;min-width:0}
+.qdl i{color:var(--brand);font-style:normal;font-weight:700}
+.mini{border:1px solid #ddd;background:#fff;border-radius:99px;padding:3px 9px;font:inherit;font-size:11px;cursor:pointer;color:#222;flex:none}
+.mini.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+.allb{width:100%;margin-top:6px;background:#16a34a;color:#fff;border:0;border-radius:8px;padding:7px;font:inherit;font-weight:600;cursor:pointer}
+.simbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px auto 0;max-width:360px;font-size:12px}
+.simbar label{display:flex;gap:6px;align-items:center;width:100%;justify-content:center;color:var(--mute)}
+.rank.live{background:#c1121f;font-weight:800}
+.endb{background:#0006;color:#fff;border:1px solid #fff6;border-radius:99px;padding:4px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.hstats{top:44px;padding:0 10px;display:flex;gap:6px}
+.pst{display:flex;gap:8px;font-size:11px;color:#444;padding:0 6px 4px;font-weight:600}
+.tools{position:absolute;right:10px;top:150px;display:flex;flex-direction:column;gap:8px}
+.tl{width:46px;border:0;border-radius:12px;background:#0007;color:#fff;padding:5px 0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tl span{font-size:17px}.tl small{font-size:9px;opacity:.85}
+.tl.on{background:var(--brand)}.tl.off{background:#c1121f}
+.hql{font-size:10.5px;opacity:.85;padding:0 4px 3px}
+.qrow2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+.qchip{flex:none;background:#000b;border:1px solid #fff4;color:#fff;border-radius:99px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.qchip b{background:var(--brand);border-radius:99px;padding:0 6px;margin-left:4px}
+.hq-empty{font-size:11px;opacity:.7;text-align:center;padding:4px}
+.qpill{position:absolute;right:10px;top:84px;background:var(--brand);border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 2px 8px #0005}
+.qpill.zero{background:#0006;font-weight:500}
+.hbub{pointer-events:none}
+.hsearch{margin:8px 12px 0;padding:8px 12px;border:1px solid #ddd;border-radius:99px;font:inherit;color:#222;background:#fff;width:calc(100% - 24px)}
+.hlab{font-size:11px;color:#777;padding:6px 0 0}
+.pb .b.off{background:#ccc}
+.rq{color:var(--brand);font-weight:700;font-size:12px}
+.sub{font-size:11px;color:#777}
+
+/* ---------- dev panel ---------- */
+.dev{max-width:900px;margin:0 auto;padding:0 16px 24px}
+.dev summary{cursor:pointer;font-weight:700;padding:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cloud{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--card)}
+.cloud h3{margin:0 0 6px;font-size:13px}
+.attrs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.at{background:var(--brand-soft);border-radius:6px;padding:1px 7px;font-size:12px}
+.el{font-size:12px;line-height:1.7}
+.el .y{color:var(--ok);font-variant-numeric:tabular-nums}.el .n{color:var(--mute);text-decoration:line-through}
+.empty{color:var(--mute);font-size:12px}
+.log{background:var(--dark);color:#cbd5e1;border-radius:12px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:230px;overflow:auto}
+.log div span{color:#fbbf24}
+.legend{max-width:900px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.legend li{margin:2px 0}
+/* ---- embed mode (inside the story page) + guided tour ---- */
+body.embed header,body.embed .legend{display:none}
+body.embed .wrap{padding-top:14px;grid-template-columns:repeat(2,360px);justify-content:center;gap:14px}
+body.embed .dev{display:none}
+@media(max-width:780px){body.embed .wrap{grid-template-columns:minmax(0,360px);gap:28px}}
+body.embed .panel h2{font-size:13px;letter-spacing:0;text-transform:none;color:#475569;font-weight:700;margin-bottom:10px}
+body.embed .panel h2 .who{display:inline-block;background:#6D28D9;color:#fff;border-radius:99px;padding:5px 14px;margin-right:8px;font-size:13px;font-weight:900;letter-spacing:.08em}
+body.embed .panel h2 .who.h{background:#0f172a}
+#tourRing{position:absolute;display:none;pointer-events:none;z-index:99999;border:3px solid #6D28D9;border-radius:14px;box-shadow:0 0 0 4px #6D28D933,0 0 0 9999px #0f172a66;animation:tourPulse 1.2s ease-in-out infinite}
+#tourPtr{position:absolute;display:none;pointer-events:none;z-index:100000;font-size:30px;animation:tourBob .8s ease-in-out infinite;filter:drop-shadow(0 2px 3px #0006)}
+@keyframes tourPulse{50%{box-shadow:0 0 0 8px #6D28D922,0 0 0 9999px #0f172a66}}
+@keyframes tourBob{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Live Shopping — Question Chips (wireframe v4)</h1>
+  <p>Left: buyer. Right: host. Chips come from the question graph (src/qengine). Tanya sheet: recommended questions right away. Follow-up questions appear 10s after the host pins, stay ~15s, then fade.</p>
+</header>
+
+<div class="wrap">
+  <section class="panel">
+    <h2><span class="who">BUYER APP</span> the viewer’s phone</h2>
+    <div class="phone" id="phone">
+      <div class="video"><canvas class="cv" id="cvB"></canvas><div class="speech" id="spB"></div></div>
+      <div class="layer row1"><span>PROMO AKHIR TAHUN</span><span class="x">✕</span></div>
+      <div class="layer row2">
+        <div class="hostpill"><div class="av">TOKO</div><div><div class="n">Toko Rumah Official</div><div class="v" id="viewers">11 Penonton</div></div></div>
+        <div class="follow">+ Ikuti</div>
+        <div class="other">Live lainnya ›</div>
+      </div>
+      <div class="layer row3"><span class="rank">🔥 Populer di Lifestyle ›</span></div>
+      <div id="pinHost"></div>
+      <div class="misi"><b>HADIAH NONTON</b><div>Ambil<br>Rp 50</div><div>Ambil<br>Disc 30%</div></div>
+
+      <div class="bottom">
+        <div class="welcome"><i>📢</i>Selamat datang di live!</div>
+        <div class="chat" id="chat"></div>
+        <div id="chips"></div>
+        <div class="bar">
+          <div class="bag" data-act="open-products"><div>🛍<small id="bagN">190</small></div></div>
+          <input class="cin" id="cin" placeholder="Beri Komentar..." maxlength="80">
+          <div class="ib">•••</div>
+          <div class="ib">➦</div>
+          <div class="ib heart" data-act="heart">♥<small id="hearts">654</small></div>
+        </div>
+      </div>
+
+      <div class="scrim" id="scrim" data-act="close-sheet"></div>
+      <div class="sheet" id="prodSheet">
+        <div class="sh-head">
+          <div class="t"><b>Toko Rumah Official <span class="mall">Official</span></b><span style="font-size:11px;color:#777">★ 4.9 | 1,1JT Pengikut</span></div>
+          <span class="ic">🔍</span><span class="ic">🛒</span><span class="ic" data-act="close-sheet">✕</span>
+        </div>
+        <div class="vch"><div class="vc"><b>Gratis Ongkir</b>Min. belanja Rp0</div><div class="vc o"><b>Diskon s/d 25%</b>Sisa 10:34:25</div></div>
+        <div class="tabs"><span class="tab on">Semua</span><span class="tab">Perlengkapan Rumah</span><span class="tab">Ibu &amp; Bayi</span><span class="tab">Elektronik</span></div>
+        <div class="plist" id="plist"></div>
+      </div>
+      <div class="sheet" id="tanyaSheet"></div>
+    </div>
+    <div class="simbar">
+      <label><input type="checkbox" id="autoPin" checked> Simulasi host: otomatis pin produk yang saya Tanya (4 dtk)</label>
+      <button class="btn pri" data-act="pin-mine">📌 Pin produk yang saya Tanya</button>
+      <button class="btn" data-act="new-viewer">🚪 Jadi penonton baru</button>
+      <button class="btn" data-act="skip">⏩ Lewati 10 dtk</button>
+      <button class="btn" data-act="anim" id="animBtn">🎞 Animasi: Normal</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="who h">HOST APP</span> the seller’s phone</h2>
+    <div class="phone" id="hphone">
+      <div class="video"><canvas class="cv" id="cvH"></canvas><div class="speech" id="spH"></div></div>
+      <div class="layer row1"><span class="rank live" id="hlive">● LIVE 00:12:34</span><span style="display:flex;gap:6px;align-items:center"><span class="rank" id="hviewers">👁 11</span><button class="endb" data-act="end-live">Akhiri</button></span></div>
+      <div class="layer hstats" id="hstats"></div>
+      <div id="hpin"></div>
+      <div class="tools">
+        <button class="tl" data-act="tool-flip"><span>🔄</span><small>Balik</small></button>
+        <button class="tl" data-act="tool-beauty"><span>✨</span><small>Beauty</small></button>
+        <button class="tl" data-act="tool-mic"><span>🎤</span><small>Mic</small></button>
+        <button class="tl" data-act="tool-voucher"><span>🎟</span><small>Voucher</small></button>
+      </div>
+      
+      <div class="bottom">
+        
+        <div id="hqueue"></div>
+        <div class="chat hbub" id="hchat" style="margin-top:6px"></div>
+        <div class="bar">
+          <div class="bag" data-act="open-hsheet"><div>🛍<small>Produk</small></div><span class="badge" id="hbadge">0</span></div>
+          <input class="cin" placeholder="Pesan ke penonton..." disabled>
+          <div class="ib">•••</div>
+        </div>
+      </div>
+
+      <div class="scrim" id="hscrim" data-act="close-hsheet"></div>
+      <div class="sheet" id="hostSheet">
+        <div class="sh-head">
+          <div class="t"><b>Produk &amp; antrean Tanya</b><span class="sub">Ketuk "Tampilkan" untuk pin produk</span></div>
+          <span class="ic" data-act="close-hsheet">✕</span>
+        </div>
+        <input class="hsearch" id="hsearch" placeholder="🔍 Cari nama atau nomor produk">
+        <div class="plist" id="hlist"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<details class="dev" open>
+  <summary>Panel simulasi &amp; debug (bukan bagian dari aplikasi)</summary>
+  <div class="ctrl">
+    <button class="btn pri" data-act="auto" id="autoBtn">⏸ Auto-simulasi penonton: ON</button>
+        <button class="btn" data-act="rank" id="rankBtn">📈 Ranking: Sembunyikan terjawab</button>
+        <button class="btn" data-act="sim-tanya">💬 Simulasi Tanya masuk</button>
+    <button class="btn" data-act="reset">Reset</button>
+  </div>
+  <div class="cloud"><h3>Mesin rekomendasi (dari graph) <span style="font-weight:400;color:var(--mute)" id="engSub"></span></h3><div id="engine"></div></div>
+  <div class="cloud"><h3>Event log (yang perlu dilacak)</h3><div class="log" id="log"></div></div>
+</details>
+
+<ul class="legend">
+  <li>Tahap 1 (Tanya): rekomendasi muncul langsung di sheet Tanya, satu ketukan langsung terkirim. Tahap 2 (lanjutan): muncul 10 detik setelah host pin, tampil sekitar 15 detik lalu hilang sendiri (bisa ditutup dengan ✕) supaya penonton bisa lihat produk lain.</li>
+  <li>Host tidak punya widget pertanyaan. Chip hanya membantu penonton menulis; hasilnya masuk ke chat seperti pertanyaan biasa, lengkap dengan nomor produk. Host menjawab langsung di kamera.</li>
+  <li>Chip pertanyaan lanjutan hanya muncul untuk produk yang kamu Tanya. Kalau host menampilkan produk yang diminta orang lain, widget tidak muncul di layarmu.</li>
+  <li>Setelah penonton mengetuk satu pertanyaan, widget langsung menutup. Untuk produk lain, rekomendasi pertanyaan muncul lagi. Untuk produk yang sama, chip kembali setelah host pin produk itu lagi.</li>
+  <li>Saat pertanyaan lanjutan diajukan untuk produk yang sedang ditampilkan, host membaca chat lalu menjawab dan memutar produknya di kamera.</li>
+  <li>Pertanyaan yang sudah terlihat di chat live ini tidak ditawarkan lagi ke penonton yang sudah melihatnya. Penonton yang baru masuk (belum melihat) tetap bisa mendapat pertanyaan itu sebagai rekomendasi. Coba tombol Jadi penonton baru.</li>
+  <li>Aplikasi host berbeda dari penonton: statistik live (keranjang, pesanan, GMV), performa produk yang tampil (klik, keranjang, terjual), alat host (balik kamera, beauty, mic, kirim voucher), antrean produk yang diminta penonton, dan tombol Akhiri. Tidak ada widget pertanyaan.</li>
+  <li>Hanya pertanyaan yang atributnya ada pada produk (tas tidak pernah ditanya air panas). Semua data dummy; produk fiktif.</li>
+</ul>
+
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script>
+const Z=window.QDATA, DELAY=Z.delay, TTL=Z.ttl||15;
+// expand the compact export (data.js) into the structures the page uses
+const PR=Z.products.map(a=>({id:a[0],name:a[1],price:a[2],old:a[3],disc:a[4],stock:a[5],cat:a[6],emoji:a[7],bg:a[8],tag:a[10],attrs:a[9]}));
+let RANK="gap";   // gap = hide what the listing already answers (default) | value | popularity
+const RANK_LABEL={gap:"Sembunyikan terjawab",value:"Value",popularity:"Populer"};
+function buildRec(mode){
+  const R={};
+  for(const pid in Z.recs){const r=Z.recs[pid],[F,U0]=r.m[mode[0]],U=Object.keys(U0).length?U0:r.m.g[1];   // popularity mode reuses the gap follow-up lists
+    const mk=a=>({id:a[0],label:Z.intents[a[0]][0],q:Z.intents[a[0]][1],score:a[1],explore:false,ans:r.a[a[0]]||"",evidence:{n:a[2]},source:a[2]>0?"product":"category",val:a[3],upl:a[4],gap:a[5]});
+    const mkf=a=>({id:a[0],label:Z.intents[a[0]][0],q:Z.intents[a[0]][1],score:a[1],explore:false,ans:r.a[a[0]]||"",evidence:{n:a[2]},source:a[2]>0?"product":"category",val:0,upl:0,gap:a[3]});
+    R[pid]={first:F.map(mk),follow:Object.fromEntries(Object.entries(U).map(([k,v])=>[k==="_"?"_none":k,v.map(mkf)])),hidden:r.h.map(id=>({id,q:Z.intents[id][1]})),ev:r.e}}
+  return R;
+}
+let REC=buildRec(RANK);
+const offer=it=>RANK==="popularity"||it.gap!==0;   // gap = 0 means the listing already answers it
+const PM=Object.fromEntries(PR.map(p=>[p.id,p]));
+const prod=id=>PM[id];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now=()=>new Date().toLocaleTimeString("id-ID",{hour12:false});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const set=(id,html)=>{const e=$(id);if(e._h!==html){e.innerHTML=html;e._h=html}};   // only touch the DOM when something changed (keeps taps from being lost)
+const DEF="Tolong tampilkan produk ini";
+const NAMES=["i***a","d***i","r***n","s***h","a***o","m***t","n***a","f***l","y***u","k***e"];
+const GEN=["halo kak 👋","ready kak?","udah checkout 😍","diskon sampai kapan kak?","spill dong kak","cakep banget","gass beli","sudah masuk keranjang","kak lihat yang itu dong","makasih kak"];
+let S,AUTO=true;
+
+function ensure(pid){S.asks[pid]=S.asks[pid]||{};S.who[pid]=S.who[pid]||[];S.answered[pid]=S.answered[pid]||{};S.mine[pid]=S.mine[pid]||{};S.seq[pid]=S.seq[pid]||[];S.tanyaReq[pid]=S.tanyaReq[pid]||0}
+function init(){
+  if(S&&S.pinTimer)clearTimeout(S.pinTimer);
+  S={askedByMe:{},followEligible:false,live:{t0:Date.now()-754000,atc:24,orders:7,gmv:2400000},pstat:{},mic:true,beauty:false,seen:{},viewStart:0,chipDone:{},lastTanya:null,pinTimer:null,pinned:PR[0].id,pinAt:Date.now(),followLogged:null,dismissed:null,dismissLogged:null,asks:{},who:{},custom:[],answered:{},mine:{},seq:{},tanyaReq:{},rot:0,log:[],chat:[],
+     viewers:11,tanyaFor:null,tanyaText:DEF,sheetQ:null,hearts:654,hfilter:"",hExpand:false,qtab:"all",qopen:null};
+  PR.forEach(p=>ensure(p.id));
+  const seed=(pid,n,qs)=>{addReq(pid,null,n);qs.forEach((c,i)=>{const it=REC[pid].first[i];if(it)addAsk(pid,it.id,null,c)})};
+  seed(PR[0].id,0,[14,9,5]);seed(PR[12].id,6,[4,3]);seed(PR[25].id,3,[2,1]);seed(PR[41].id,2,[2]);
+  addChat("efridasavitri","kak ini ready semua warna?",ref(PR[3]));
+  addChat("id0216_90603",DEF,ref(PR[12]));
+  log("host_pin",{item:S.pinned,pin_ts:now()});render();
+  setTimeout(()=>showProduct(S.pinned),400);
+}
+function log(ev,o){S.log.unshift({t:now(),ev,o});S.log=S.log.slice(0,60)}
+function addChat(u,t,ref,cls,meta){
+  S.cid=(S.cid||0)+1;S.chat.push({id:S.cid,u,t,ref,cls,meta});S.chat=S.chat.slice(-40);
+  if(meta&&meta.q){(S.seen[meta.pid]=S.seen[meta.pid]||{})[meta.q]=true}   // you saw this question in the chat (only if you were in the room when it was posted)
+}
+const seenQ=(pid,q)=>!!(S.seen[pid]&&S.seen[pid][q]);
+const chipDone=pid=>!!(S.chipDone&&S.chipDone[pid]);   // after one chip question the widget closes for that product; other products still get recommendations
+const P=()=>prod(S.pinned);
+const LET="abcdefghijklmnoprstuwy";
+const rname=()=>LET[Math.floor(Math.random()*LET.length)]+"***"+LET[Math.floor(Math.random()*LET.length)];
+function addAsk(pid,qid,user,n=1){ensure(pid);const a=S.asks[pid][qid]=S.asks[pid][qid]||[];for(let i=0;i<n;i++)a.push(user||rname())}
+function addReq(pid,user,n=1){ensure(pid);S.tanyaReq[pid]+=n;for(let i=0;i<n;i++)S.who[pid].push(user||rname())}
+const nAsk=(pid,q)=>(S.asks[pid]&&S.asks[pid][q]||[]).length;
+function whoStr(users,max=3){const u=[...new Set(users)],f=u.slice(0,max).join(", ");return u.length>max?f+" +"+(u.length-max):f}
+function ref(p){return "No."+(p.id%1000)+" "+p.name.slice(0,18)+"…"}
+function itemOf(pid,qid){const R=REC[pid];const all=[...R.first,...R.follow._none,...Object.values(R.follow).flat()];return all.find(i=>i.id===qid)}
+function pickChips(list,rot){const top=list.slice(0,2),rest=list.slice(2,5);return {top,ex:rest.length?rest[rot%rest.length]:null}}
+const firstList=pid=>REC[pid].first.filter(i=>offer(i)&&!S.mine[pid][i.id]&&!seenQ(pid,i.id));
+function followList(pid){const R=REC[pid],last=S.seq[pid].slice(-1)[0];const base=(last&&R.follow[last])||R.follow._none;return base.filter(i=>offer(i)&&!S.mine[pid][i.id]&&!seenQ(pid,i.id))}
+const elapsed=()=>(Date.now()-S.pinAt)/1000;
+function followState(){if(!S.followEligible)return "off";const el=elapsed();if(S.dismissed===S.pinAt)return "dismissed";if(el<DELAY)return "wait";if(el<DELAY+TTL)return "show";return "expired"}
+function wpick(items){const tot=items.reduce((a,b)=>a+b.score,0);let x=Math.random()*tot;for(const it of items){x-=it.score;if(x<=0)return it}return items[0]}
+
+/* ---------------- buyer ---------------- */
+// The follow-up set is chosen ONCE per pin (when it first shows) and then frozen. Recomputing it on every 500ms tick made the chips
+// reshuffle and shrink to zero as the simulated chat marked more questions as "already seen".
+function followItems(pid){
+  if(!S.fset||S.fset.at!==S.pinAt||S.fset.pid!==pid){
+    let list=followList(pid);
+    if(!list.length){const R=REC[pid],last=S.seq[pid].slice(-1)[0];list=((last&&R.follow[last])||R.follow._none).filter(i=>offer(i)&&!S.mine[pid][i.id])}   // never start empty: fall back to ignoring "seen in chat"
+    const {top,ex}=pickChips(list,S.rot);
+    S.fset={at:S.pinAt,pid,ids:[...top,ex].filter(Boolean).map(q=>q.id),ex:ex?ex.id:null};
+  }
+  return S.fset.ids.map(id=>itemOf(pid,id)).filter(Boolean);
+}
+function logFollowImpr(){
+  const pid=S.pinned,items=followItems(pid);
+  items.forEach((q,i)=>log("chip_impression",{item:pid,question_id:q.id,pos:i+1,explore:q.id===S.fset.ex,stage:"followup",surface:"room",delay_s:DELAY,ttl_s:TTL,after:S.seq[pid].slice(-1)[0]||null}));
+}
+function rows(items,exId,act){return items.map((q,i)=>`<button class="qrow" data-act="${act}" data-q="${q.id}"><span class="n">${i+1}</span><span>${esc(q.q)}${q.id===exId?" ✨":""}</span></button>`).join("")}
+function renderChips(){
+  const st=followState(),pid=S.pinned,el=elapsed();
+  if(st==="off"){set("chips","");return}   // follow-up chips only for a product I asked about
+  if(st==="wait"){set("chips",`<div class="cd">Pertanyaan lanjutan muncul dalam ${Math.ceil(DELAY-el)} dtk · dengarkan penjelasan host dulu<div class="qt"><i id="cbar"></i></div></div>`);$("cbar").style.width=Math.min(100,el/DELAY*100)+"%";return}
+  if(st==="show"){
+    const items=followItems(pid),ex=S.fset.ex?{id:S.fset.ex}:null;
+    if(!items.length){set("chips","");return}
+    if(chipDone(pid)){set("chips","");return}
+    set("chips",`<div class="qc"><div class="qh"><span>💬 Penasaran soal produk ini?</span><button class="qx" data-act="dismiss-chips" title="Tutup">✕</button></div>${rows(items,ex&&ex.id,"chip")}<button class="qrow more" data-act="tanya" data-p="${pid}" data-blank="1"><span class="n">✏️</span><span>Tulis pertanyaan lain</span></button><div class="qt"><i id="qbar"></i></div></div>`);
+    $("qbar").style.width=Math.max(0,100-(el-DELAY)/TTL*100)+"%";return}
+  set("chips","");
+  if(S.dismissLogged!==S.pinAt&&st==="expired"){S.dismissLogged=S.pinAt;log("chip_dismiss",{item:pid,stage:"followup",reason:"timeout"});renderLog()}
+}
+function renderBuyer(){
+  const p=P(),st=followState();
+  set("pinHost",`<div class="pincard"><div class="th" style="background:${p.bg}">${p.emoji}<span class="no">${p.id%1000}</span><span class="dc">-${p.disc}%</span><span class="bd">LIVE DEAL</span></div><div class="tg">${esc(p.tag)}</div><div class="pr">${rp(p.price)}</div><button class="by" data-act="buy" data-p="${p.id}">Beli</button></div>`);
+  set("chat",S.chat.filter(m=>m.id>S.viewStart).slice(st==="show"?-2:-3).map(m=>`<div class="bub ${m.cls||""}"><b>${esc(m.u)}:</b> ${esc(m.t)}${m.ref?` <span class="ref">${esc(m.ref)}</span> ▶`:""}</div>`).join(""));
+  renderChips();
+  $("hearts").textContent=S.hearts;$("viewers").textContent=S.viewers+" Penonton";
+}
+function renderSheets(){
+  set("plist",PR.map(p=>{
+    const on=p.id===S.pinned;
+    return `<div class="prow ${on?"hl":""}"><div class="thumb" style="background:${p.bg}">${p.emoji}<span class="no">${p.id%1000}</span><span class="dc">-${p.disc}%</span>${on?'<button class="ov on">▮▮▮ Tampil</button>':`<button class="ov" data-act="tanya" data-p="${p.id}">↻ Tanya</button>`}</div>
+    <div class="pinfo"><div class="pname">${esc(p.name)}</div><div class="tags"><span class="tg1">LIVE DEAL</span><span class="tg3">${esc(p.tag)}</span></div>
+    <div class="price">${rp(p.price)}<s>${rp(p.old)}</s></div><div class="pb"><span class="c" data-act="atc" data-p="${p.id}">🛒</span><button class="b" data-act="buy" data-p="${p.id}">Beli Sekarang</button></div></div></div>`}).join(""));
+  renderTanya();
+}
+function renderTanya(){
+  const el=$("tanyaSheet");
+  if(S.tanyaFor==null){el.innerHTML="";return}
+  const p=prod(S.tanyaFor);
+  const {top,ex}=pickChips(firstList(p.id),S.rot),items=[...top,ex].filter(Boolean);
+  const chips=chipDone(p.id)?`<div class="tq"><div class="lab">✅ Pertanyaanmu untuk produk ini sudah terkirim. Tunggu host menjawab.</div></div>`:(items.length?`<div class="tq"><div class="lab">Rekomendasi pertanyaan · ketuk untuk kirim</div>${rows(items,ex&&ex.id,"chip-sheet")}</div>`:"");
+  el.innerHTML=`<div class="tmini"><div class="thumb" style="background:${p.bg}">${p.emoji}<span class="no">${p.id%1000}</span></div><div><div class="pname">${esc(p.name)}</div><div class="price" style="font-size:13px">${rp(p.price)}<s>${rp(p.old)}</s></div></div></div>
+  ${chips}<div class="tin"><input id="tin" value="${esc(S.tanyaText)}" placeholder="Tulis pertanyaanmu…" maxlength="80"><button class="send" data-act="send-tanya">➤</button></div>`;
+  const i=$("tin");i.oninput=()=>{S.tanyaText=i.value;S.sheetQ=null};i.onkeydown=e=>{if(e.key==="Enter")sendTanya()};
+}
+
+/* ---------------- host ---------------- */
+const queued=()=>PR.filter(p=>p.id!==S.pinned&&S.tanyaReq[p.id]>0).sort((a,b)=>S.tanyaReq[b.id]-S.tanyaReq[a.id]);
+const fmtRp=n=>n>=1e6?"Rp"+(n/1e6).toFixed(1).replace(".",",")+"jt":"Rp"+Math.round(n/1000)+"rb";
+function pst(pid){return S.pstat[pid]=S.pstat[pid]||{click:Math.floor(Math.random()*20),atc:Math.floor(Math.random()*6),sold:Math.floor(Math.random()*3)}}
+function clock(){const sec=Math.floor((Date.now()-S.live.t0)/1000);return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(x=>String(x).padStart(2,"0")).join(":")}
+// Host-only view: live performance, product performance, tools, and the products viewers asked to be shown. No question widget.
+function renderHost(){
+  const p=P(),q=queued(),st=pst(p.id);
+  set("hpin",`<div class="pincard"><div class="live-tag">SEDANG TAMPIL</div><div class="th" style="background:${p.bg};height:62px">${p.emoji}<span class="no">${p.id%1000}</span></div><div class="tg">${esc(p.name)}</div><div class="pr">${rp(p.price)}</div><div class="pst"><span>👆 ${st.click}</span><span>🛒 ${st.atc}</span><span>✅ ${st.sold}</span></div><button class="by" data-act="open-hsheet">Ganti produk</button></div>`);
+  set("hstats",`<span class="rank">🛒 ${S.live.atc}</span><span class="rank">📦 ${S.live.orders}</span><span class="rank">💰 ${fmtRp(S.live.gmv)}</span>`);
+  $("hbadge").textContent=q.length;$("hbadge").style.display=q.length?"grid":"none";
+  set("hqueue",q.length?`<div class="hql">Penonton minta ditampilkan</div><div class="qrow2">${q.slice(0,6).map(x=>`<button class="qchip" data-act="pin" data-p="${x.id}">${x.emoji} No.${x.id%1000} <b>${S.tanyaReq[x.id]}</b></button>`).join("")}</div>`:"");
+  set("hchat",S.chat.slice(-3).map(m=>`<div class="bub ${/❓/.test(m.t)?"q":(m.cls||"")}"><b>${esc(m.u)}:</b> ${esc(m.t)}${m.ref?` <span class="ref">${esc(m.ref)}</span>`:""}</div>`).join(""));
+  $("hviewers").textContent="👁 "+S.viewers;$("hlive").textContent="● LIVE "+clock();
+}
+function renderHSheet(){
+  const f=S.hfilter.trim().toLowerCase(),q=queued();
+  const match=p=>!f||(p.name.toLowerCase().includes(f)||String(p.id%1000).includes(f));
+  const row=p=>{const n=S.tanyaReq[p.id],on=p.id===S.pinned;
+    return `<div class="prow ${n>0&&!on?"hl":""}"><div class="thumb" style="background:${p.bg};width:60px;height:60px;font-size:26px">${p.emoji}<span class="no">${p.id%1000}</span></div><div class="pinfo"><div class="pname">${esc(p.name)}</div>${n>0?`<div class="rq">💬 ${n} minta tampil</div>`:""}<div class="pb"><button class="b ${on?"off":""}" data-act="pin" data-p="${p.id}" ${on?"disabled":""}>${on?"Sedang tampil":"Tampilkan"}</button></div></div></div>`};
+  const rest=PR.filter(p=>!q.includes(p)&&match(p)),qm=q.filter(match);
+  set("hlist",(qm.length?`<div class="hlab">ANTREAN TANYA</div>`+qm.map(row).join(""):"")+`<div class="hlab">SEMUA PRODUK</div>`+rest.map(row).join(""));
+}
+function renderEngine(){
+  const p=P(),R=REC[p.id],last=S.seq[p.id].slice(-1)[0];
+  $("engSub").textContent="· No."+(p.id%1000)+" "+p.name;
+  const attrs=Object.entries(p.attrs).map(([k,v])=>`<span class="at">${k}: ${esc(v)}</span>`).join("")+`<span class="at">stock: ${p.stock}</span>`;
+  const li=it=>{const sn=seenQ(p.id,it.id);return `<div class="el"><span class="y">${it.val||it.upl?"Rp"+Math.round(it.val):"·"}</span> ${sn||(RANK!=="popularity"&&it.gap===0)?`<span class="n">${esc(it.q)}</span>`:esc(it.q)} <span class="empty">(${sn?"disembunyikan: sudah terlihat di chat penonton ini":it.gap===0?"listing sudah menjawab":it.val||it.upl?"uplift "+(it.upl>=0?"+":"")+it.upl+"% · listing belum menjawab":"listing belum menjawab"})</span></div>`};
+  const fl=followList(p.id).slice(0,5);
+  $("engine").innerHTML=`<div class="el"><b>Ranking: ${RANK_LABEL[RANK]}</b> · nilai harapan 3 chip teratas per 1.000 penonton (simulasi): Populer <b>Rp${Math.round(R.ev.p)}</b> · Sembunyikan terjawab <b>Rp${Math.round(R.ev.g)}</b> · Value <b>Rp${Math.round(R.ev.v)}</b></div><div class="el empty">Penonton ini: ${chipDone(p.id)?"sudah bertanya lewat chip untuk produk ini (chip ditutup sampai host pin ulang)":"belum bertanya lewat chip untuk produk ini"} · pertanyaan terlihat di chat: ${Object.values(S.seen).reduce((n,o)=>n+Object.keys(o).length,0)}</div><div class="attrs">${attrs}</div>
+   <div class="el"><b>Tahap 1 · Tanya (langsung)</b></div>${R.first.map(li).join("")}
+   <div class="el" style="margin-top:6px"><b>Tahap 2 · Lanjutan (+${DELAY} dtk, tampil ${TTL} dtk)</b> <span class="empty">setelah bertanya: ${last?esc(itemOf(p.id,last).label):"belum ada"}</span></div>${fl.map(li).join("")||'<div class="empty">—</div>'}
+   <div class="el" style="margin-top:6px"><b>Disembunyikan</b> <span class="empty">(produk tidak punya atribut)</span></div><div class="el">${R.hidden.map(h=>`<span class="n">${esc(h.q)}</span>`).join(" · ")}</div>`;
+}
+function renderLog(){set("log",S.log.map(l=>`<div>${l.t} <span>${l.ev}</span> ${esc(JSON.stringify(l.o))}</div>`).join(""))}
+const isOn=id=>$(id).classList.contains("on");
+function render(){renderBuyer();if(isOn("prodSheet")||isOn("tanyaSheet"))renderSheets();renderHost();if(isOn("hostSheet"))renderHSheet();renderEngine();renderLog()}
+
+/* ---------------- actions ---------------- */
+const openS=(s,sc)=>{$(sc).classList.add("on");$(s).classList.add("on")};
+function closeSheets(){["prodSheet","tanyaSheet"].forEach(i=>$(i).classList.remove("on"));$("scrim").classList.remove("on");S.tanyaFor=null;S.sheetQ=null;S.tanyaText=DEF;renderTanya()}
+function closeH(){$("hostSheet").classList.remove("on");$("hscrim").classList.remove("on")}
+function toast(t,ph="phone"){const d=document.createElement("div");d.className="toast";d.textContent=t;$(ph).appendChild(d);setTimeout(()=>d.remove(),1400)}
+function chipTap(pid,it,stage,surface){
+  ensure(pid);addAsk(pid,it.id,"Kamu");S.mine[pid][it.id]=true;S.seq[pid].push(it.id);S.rot++;
+  S.chipDone[pid]=true;   // the widget closes after one question
+  if(stage==="followup"){S.dismissLogged=S.pinAt;log("chip_dismiss",{item:pid,stage,reason:"asked"});reactTo(pid,it.id,"Kamu")}
+  addChat("Kamu","❓ "+it.q,ref(prod(pid)),"me",{pid,q:it.id});log("chip_tap",{item:pid,question_id:it.id,stage,surface});
+}
+function schedAutoPin(pid){
+  S.lastTanya=pid;if(!$("autoPin").checked)return;
+  clearTimeout(S.pinTimer);addChat("Sistem","Host akan menampilkan produk yang kamu Tanya…",ref(prod(pid)),"sys");
+  S.pinTimer=setTimeout(()=>{if(S.pinned!==pid)pin(pid)},4000);
+}
+function sendTanya(){
+  const pid=S.tanyaFor,p=prod(pid),txt=(S.tanyaText||"").trim();if(!txt)return;
+  if(S.sheetQ){const it=REC[pid].first.find(x=>x.id===S.sheetQ);addReq(pid,"Kamu");chipTap(pid,it,"first_tanya","tanya_sheet")}
+  else if(txt===DEF){addReq(pid,"Kamu");addChat("Kamu",DEF,ref(p),"me");log("tanya_tap",{item:pid})}
+  else{addReq(pid,"Kamu");addChat("Kamu","❓ "+txt,ref(p),"me");log("custom_question_submit",{item:pid,len:txt.length})}
+  S.askedByMe[pid]=true;S.tanyaSeq=(S.tanyaSeq||0)+1;closeSheets();render();schedAutoPin(pid);
+}
+function pin(pid){
+  ensure(pid);const pend=S.tanyaReq[pid];S.followEligible=!!S.askedByMe[pid];S.askedByMe[pid]=false;S.pinned=pid;S.pinAt=Date.now();S.followLogged=null;S.dismissed=null;S.chipDone[pid]=false;S.rot=0;
+  log("host_pin",{item:pid,pin_ts:now(),tanya_pending:pend,followup_chips:`+${DELAY}s for ${TTL}s`});S.tanyaReq[pid]=0;S.who[pid]=[];
+  addChat("Sistem","Host menampilkan",ref(prod(pid)),"sys");closeH();render();showProduct(pid);
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]");if(!t)return;
+  const a=t.dataset.act,pid=t.dataset.p?+t.dataset.p:null;
+  if(a==="open-products"){log("product_list_open",{});renderSheets();openS("prodSheet","scrim");return}
+  if(a==="close-sheet"){closeSheets();return}
+  if(a==="open-hsheet"){renderHSheet();openS("hostSheet","hscrim");return}
+  if(a==="close-hsheet"){closeH();return}
+  if(a==="heart"){S.hearts++;renderBuyer();return}
+  if(a==="buy"){log("buy_now_click",{item:pid,surface:t.closest("#prodSheet")?"product_list":"pin_card"});toast("Menuju checkout (mock)");renderLog();return}
+  if(a==="atc"){log("add_to_cart_click",{item:pid});toast("Masuk keranjang (mock)");renderLog();return}
+  if(a==="tanya"){S.tanyaFor=pid;S.tanyaText=t.dataset.blank?"":DEF;S.sheetQ=null;
+    {const ps=$("prodSheet");ps.style.transition="none";ps.classList.remove("on");requestAnimationFrame(()=>requestAnimationFrame(()=>{ps.style.transition=""}))}renderTanya();$("tanyaSheet").classList.add("on");$("scrim").classList.add("on");
+    const {top,ex}=pickChips(firstList(pid),S.rot);[...top,ex].filter(Boolean).forEach((q,i)=>log("chip_impression",{item:pid,question_id:q.id,pos:i+1,explore:q===ex,stage:"first_tanya",surface:"tanya_sheet",delay_s:0}));
+    renderLog();setTimeout(()=>{const i=$("tin");i&&i.focus({preventScroll:true})},50);return}
+  if(a==="chip"){if(chipDone(S.pinned))return;const it=itemOf(S.pinned,t.dataset.q);if(it){chipTap(S.pinned,it,"followup","room");render()}return}
+  if(a==="dismiss-chips"){S.dismissed=S.pinAt;S.dismissLogged=S.pinAt;log("chip_dismiss",{item:S.pinned,stage:"followup",reason:"user"});renderBuyer();renderLog();return}
+  if(a==="chip-sheet"){if(chipDone(S.tanyaFor))return;const it=REC[S.tanyaFor].first.find(x=>x.id===t.dataset.q);S.sheetQ=it.id;S.tanyaText=it.q;sendTanya();return}
+  if(a==="send-tanya"){sendTanya();return}
+  if(a==="pin"){pin(pid);return}
+  if(a==="skip"){S.pinAt-=DELAY*1000;S.dismissed=null;renderBuyer();checkFollow();renderLog();return}
+  if(a==="sim-tanya"){for(let i=0;i<8;i++){const p=pick(PR.filter(x=>x.id!==S.pinned));ensure(p.id);addReq(p.id,null,1+Math.floor(Math.random()*5));const it=wpick(REC[p.id].first.slice(0,3));addAsk(p.id,it.id,null,1+Math.floor(Math.random()*3))}log("crowd_tanya_simulated",{});render();return}
+  if(a==="tool-flip"){toast("Kamera dibalik (mock)","hphone");return}
+  if(a==="tool-beauty"){S.beauty=!S.beauty;t.classList.toggle("on",S.beauty);toast("Filter beauty "+(S.beauty?"aktif":"mati")+" (mock)","hphone");return}
+  if(a==="tool-mic"){S.mic=!S.mic;t.classList.toggle("off",!S.mic);t.querySelector("span").textContent=S.mic?"🎤":"🔇";toast("Mic "+(S.mic?"menyala":"dimatikan")+" (mock)","hphone");return}
+  if(a==="tool-voucher"){addChat("Sistem","🎟 Host mengirim voucher Rp10.000 untuk penonton",null,"sys");log("host_push_voucher",{value:10000});toast("Voucher terkirim ke penonton","hphone");renderBuyer();renderHost();renderLog();return}
+  if(a==="end-live"){toast("Akhiri live? (mock)","hphone");return}
+  if(a==="pin-mine"){if(S.lastTanya==null){toast("Belum ada produk yang kamu Tanya");return}clearTimeout(S.pinTimer);pin(S.lastTanya);return}
+  if(a==="new-viewer"){S.seen={};S.viewStart=S.cid||0;S.chipDone={};S.askedByMe={};S.followEligible=false;S.dismissed=null;PR.forEach(p=>{S.mine[p.id]={};S.seq[p.id]=[]});log("viewer_join",{note:"late joiner: earlier chat not visible, previously asked questions not seen"});toast("Kamu masuk sebagai penonton baru");render();return}
+  if(a==="rank"){RANK=RANK==="gap"?"value":RANK==="value"?"popularity":"gap";REC=buildRec(RANK);$("rankBtn").textContent="📈 Ranking: "+RANK_LABEL[RANK];closeSheets();render();return}
+  if(a==="anim"){setAnim(animMode===30?12:animMode===12?0:30);return}
+  if(a==="auto"){AUTO=!AUTO;updateAuto();return}
+  if(a==="reset"){closeSheets();closeH();init();return}
+});
+$("hsearch").addEventListener("input",e=>{S.hfilter=e.target.value;renderHSheet()});
+$("cin").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim()){addChat("Kamu",e.target.value.trim(),null,"me");log("comment_submit",{item:S.pinned,len:e.target.value.trim().length});e.target.value="";renderBuyer();renderHost();renderLog()}});
+
+/* ---------------- simulated other viewers ---------------- */
+function updateAuto(){const b=$("autoBtn");b.textContent=(AUTO?"⏸":"▶")+" Auto-simulasi penonton: "+(AUTO?"ON":"OFF");b.classList.toggle("pri",AUTO)}
+function tick(){
+  const u=pick(NAMES),r=Math.random(),pid=S.pinned,p=P();
+  const late=Math.random()<.25;                                   // late joiner: has not seen the questions already asked in this live
+  const okq=(id,list)=>late?list:list.filter(i=>nAsk(id,i.id)===0);   // existing viewers saw them in chat, so they are not offered again
+  S.viewers=Math.max(8,Math.min(16,S.viewers+(Math.random()<.5?-1:1)));
+  { const st=pst(pid); if(Math.random()<.5)st.click+=1+Math.floor(Math.random()*3); if(Math.random()<.3){st.atc++;S.live.atc++} if(Math.random()<.12){st.sold++;S.live.orders++;S.live.gmv+=p.price} }
+  if(r<.35)addChat(u,pick(GEN));
+  else if(r<.60){
+    const o=pick(PR.filter(x=>x.id!==pid));ensure(o.id);addReq(o.id,u);
+    const cand=okq(o.id,REC[o.id].first.slice(0,6));
+    if(Math.random()<.5||!cand.length){addChat(u,DEF,ref(o));log("tanya_tap",{item:o.id,sim:u})}
+    else{const it=wpick(cand.slice(0,3));addAsk(o.id,it.id,u);addChat(u,"❓ "+it.q,ref(o),undefined,{pid:o.id,q:it.id});log("chip_tap",{item:o.id,question_id:it.id,stage:"first_tanya",surface:"tanya_sheet",sim:u,late_joiner:late})}
+  }else if(r<.88){
+    const el=elapsed();
+    if(el>=DELAY&&el<DELAY+TTL){const R=REC[pid],a=pick(R.first.slice(0,3));const base=okq(pid,R.follow[a.id]||R.follow._none).slice(0,3);
+      if(base.length){const it=wpick(base);addAsk(pid,it.id,u);addChat(u,"❓ "+it.q,ref(p),undefined,{pid,q:it.id});reactTo(pid,it.id,u);log("chip_tap",{item:pid,question_id:it.id,stage:"followup",after:a.id,surface:"room",sim:u,late_joiner:late})}
+      else addChat(u,pick(GEN))}
+    else addChat(u,pick(GEN));
+  }else{
+    const cand=okq(pid,REC[pid].first.slice(0,6));
+    if(cand.length){const it=pick(cand),txt=it.q.replace("?"," kak?");addAsk(pid,it.id,u);addChat(u,"❓ "+txt,ref(p),undefined,{pid,q:it.id});reactTo(pid,it.id,u);log("custom_question_submit",{item:pid,sim:u,grouped_as:it.id,late_joiner:late})}
+    else addChat(u,pick(GEN));
+  }
+  renderBuyer();renderHost();renderLog();
+}
+function checkFollow(){if(S.followEligible&&elapsed()>=DELAY&&S.followLogged!==S.pinAt){S.followLogged=S.pinAt;logFollowImpr();renderChips();renderLog()}}
+setInterval(()=>{if(AUTO)tick()},1800);
+setInterval(()=>{$("hlive").textContent="● LIVE "+clock();renderChips();checkFollow();if($("hostSheet").classList.contains("on"))renderHSheet()},500);
+
+/* ---------------- live video scene (host picks the product from the shelf, shows it, explains it) ---------------- */
+const scene=new LiveScene([$("cvB"),$("cvH")],[$("spB"),$("spH")]);window.__scene=scene;
+scene.stock(PR.filter((p,i)=>i%9===0).slice(0,12).map(p=>({id:p.id,emoji:p.emoji,bg:p.bg})));
+const ATTR_T={material:v=>`Bahannya ${v}.`,hot_safe:v=>v?"Aman buat air panas.":"Jangan buat air panas ya.",insulated_hours:v=>`Suhu tahan sampai ${v} jam.`,leakproof:v=>v?"Anti bocor, aman masuk tas.":"Pastikan tutup rapat ya.",capacity_ml:v=>`Isinya ${v} ml.`,cup_holder:v=>v?"Muat di cup holder mobil.":"Tidak muat cup holder mobil.",colors:v=>v>1?`Ada ${v} pilihan warna.`:null,warranty_months:v=>`Garansi ${v} bulan.`,boxes:v=>`Muat ${v} kotak bekal.`,washable:v=>v?"Bisa dicuci.":"Cuci manual ya.",pockets:v=>v?"Ada kantong samping.":null,waterproof:v=>v?"Tahan air.":"Hindari hujan ya.",oven_safe:v=>v?"Aman masuk oven.":"Jangan masuk oven.",microwave_safe:v=>v?"Aman untuk microwave.":"Jangan masuk microwave.",baby_safe:v=>v?"Aman untuk bayi.":null,set_pcs:v=>`Satu set isi ${v} pcs.`,dishwasher_safe:v=>v?"Aman dishwasher.":null,size_range:v=>`Ukuran ${v}.`,fit:v=>`Potongannya ${String(v).toLowerCase()}.`,stretch:v=>v?"Bahannya ada stretch.":null,battery_hours:v=>`Baterai tahan ${v} jam.`,ios_support:v=>v?"Support iPhone juga.":"Belum support iPhone.",anc:v=>v?"Ada noise cancelling.":null,water_resistant:v=>`Tahan air ${v}.`,skin_type:v=>`Cocok untuk kulit ${v}.`,bpom:v=>v?"Sudah BPOM.":"Belum BPOM.",halal:v=>v?"Sudah halal.":null,volume_ml:v=>`Isi ${v} ml.`,expiry_months:v=>`Masa simpan ${v} bulan.`,compat_models:v=>`Cocok untuk ${v}.`,anti_crack:v=>v?"Anti pecah.":null,watt:v=>`Dayanya ${v} watt.`,capacity_l:v=>`Kapasitas ${v} liter.`,pcs:v=>`Isi ${v} pcs.`,hypoallergenic:v=>v?"Hypoallergenic, aman untuk kulit sensitif.":null,age_range:v=>`Untuk usia ${v}.`,anti_slip:v=>v?"Sol anti licin.":null,dimension_cm:v=>`Ukurannya ${v}.`,weight_g:v=>`Beratnya ${v} gram.`,flavors:v=>`Ada rasa ${v}.`,storage_gb:v=>`Memorinya ${v} GB.`,longwear_hours:v=>`Tahan sampai ${v} jam.`,laptop_inch:v=>`Muat laptop sampai ${v} inci.`,uv400:v=>v?"Ada proteksi UV400.":null};
+// What the simulated host says. It is the host's own speech in the simulation (not a feature of the host app):
+// intro, price, the most asked questions of this product, a few product facts, and a closing line.
+function hostScript(pid){
+  const p=prod(pid),L=[`Oke, ini dia ${p.name}!`,`Harga spesial ${rp(p.price)}, diskon ${p.disc}%.`];
+  Object.entries(S.asks[pid]||{}).sort((a,b)=>b[1].length-a[1].length).slice(0,2).map(([q])=>itemOf(pid,q)).filter(Boolean)
+    .forEach(it=>L.push(`Tadi ada yang tanya "${it.q}" — ${it.ans}.`));
+  let facts=0;for(const [k,v] of Object.entries(p.attrs)){if(facts>=2)break;const f=ATTR_T[k]&&ATTR_T[k](v);if(f){L.push(f);facts++}}
+  L.push(p.stock<=20?`Stok tinggal ${p.stock}, buruan ya!`:"Yuk checkout sebelum kehabisan!");
+  return L;
+}
+// A follow-up question about the product on camera: the host reads the chat (looks down), then answers and turns the product around.
+function reactTo(pid,qid,user){
+  if(animMode===0||pid!==S.pinned)return;
+  const it=itemOf(pid,qid);if(!it)return;
+  const who=user==="Kamu"?"kakak yang barusan":"kak "+user,p=prod(pid);
+  scene.inject({id:pid,emoji:p.emoji,bg:p.bg},[{t:`Dari ${who}: "${it.q}"`,g:"read"},{t:`${it.ans}.`,g:"turn"}]);
+}
+function showProduct(pid){if(animMode===0)return;const p=prod(pid);scene.show({id:pid,emoji:p.emoji,bg:p.bg,lines:hostScript(pid)})}
+// Light on CPU/GPU: capped frame rate (30 fps while the host moves, ~10 fps while idle), auto-downgrade if drawing is slow, and an off switch.
+let animMode=30,lastFrame=performance.now(),slowMs=0;
+const ANIM_LABEL={30:"Normal",12:"Hemat",0:"Mati"};
+function setAnim(m,auto){animMode=m;$("animBtn").textContent="🎞 Animasi: "+ANIM_LABEL[m]+(auto?" (otomatis)":"");
+  if(m===0){scene.reset();scene.draw()}}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(window.__freeze||animMode===0)return;
+  const target=scene.busy()?animMode:Math.min(animMode,10),dt=now-lastFrame;
+  if(dt<1000/target-2)return;
+  lastFrame=now;scene.tick(Math.min(dt,80));
+  const t0=performance.now();scene.draw();slowMs=slowMs*.9+(performance.now()-t0)*.1;
+  if(slowMs>10&&animMode===30){setAnim(12,true);slowMs=0}
+}
+requestAnimationFrame(frame);
+init();
+
+/* ---------------- guided tour: driven by the story page (postMessage); inactive when the wireframe is opened on its own ---------------- */
+const EMBED=new URLSearchParams(location.search).get("embed")==="1";
+if(EMBED)document.body.classList.add("embed");
+const qs=sel=>document.querySelector(sel);
+let tBase={};
+const TOUR=[
+  {id:"intro",manual:true,text:"This is a live room. On the left, the viewer. On the right, the host.",hint:"Let's ask a question and watch what happens.",target:()=>qs(".wrap")},
+  {id:"bag",text:"Tap the bag to open the product list.",hint:"Bottom-left of the viewer phone.",target:()=>qs("#phone [data-act=open-products]"),done:()=>isOn("prodSheet")},
+  {id:"tanya",text:"Tap “Tanya” on any product.",hint:"Today this opens a box pre-filled with “Tolong tampilkan produk ini”. Watch what we add.",target:()=>qs("#plist [data-act=tanya]"),done:()=>isOn("tanyaSheet")&&S.tanyaFor!=null},
+  {id:"chip",text:"These 3 questions were picked for this product. Tap one: no typing needed.",hint:"Picked from what buyers ask about this kind of product, and hiding what the product page already answers.",begin:()=>{tBase.seq=S.tanyaSeq||0},
+    target:()=>qs("#tanyaSheet .qrow"),done:()=>(S.tanyaSeq||0)>tBase.seq},
+  {id:"pin",text:"Your question reached the host. The host will show your product in a few seconds.",hint:"(We pin it for you if it takes too long.)",
+    begin:()=>{setTimeout(()=>{if(TOUR[tourIdx]&&TOUR[tourIdx].id==="pin"&&S.pinned!==S.lastTanya){const b=qs("[data-act=pin-mine]");b&&b.click()}},7000)},
+    target:()=>qs("#hphone"),done:()=>S.lastTanya!=null&&S.pinned===S.lastTanya},
+  {id:"watch",manual:true,text:"The host reaches for your product, shows it to the camera and explains it.",hint:"Look at the speech bubbles above the host's head.",target:()=>qs("#cvB")},
+  {id:"wait",text:"Now wait about 10 seconds. Follow-up questions appear on their own.",hint:"Listen to the host meanwhile. The tour continues when the widget shows up. In a hurry? Tap ⏩ Lewati 10 dtk.",target:()=>qs("#chips .cd")||qs("#chips")||qs("#phone"),done:()=>followState()==="show"||!!qs("#chips .qc")},
+  {id:"follow",text:"Tap a follow-up question.",hint:"One tap sends it, then the widget closes.",target:()=>qs("#chips .qrow[data-act=chip]"),done:()=>chipDone(S.pinned)},
+  {id:"react",manual:true,text:"Watch the host read your question, answer it, and turn the product around.",hint:"The host answers once, on camera. No extra widget on the host side.",target:()=>qs("#cvB")},
+  {id:"end",manual:true,text:"That's it! Keep exploring.",hint:"Try asking about a different product, or pin another product from the host's queue.",target:()=>qs(".wrap")}
+];
+let tourIdx=-1,tourSent=-1,tourTimer=0,tourScrolled=-1;
+const ring=document.createElement("div");ring.id="tourRing";document.body.appendChild(ring);
+const ptr=document.createElement("div");ptr.id="tourPtr";ptr.textContent="👆";document.body.appendChild(ptr);
+function tourPlace(){
+  const st=TOUR[tourIdx];if(!st){ring.style.display=ptr.style.display="none";return}
+  const el=st.target&&st.target();
+  if(!el){ring.style.display=ptr.style.display="none";return}
+  const r=el.getBoundingClientRect();
+  document.querySelectorAll(".phone").forEach(ph=>{if(ph.scrollTop||ph.scrollLeft){ph.scrollTop=0;ph.scrollLeft=0}});   // scrollIntoView-like side effects must never move the phone's content
+  if(tourScrolled!==tourIdx){tourScrolled=tourIdx;parent.postMessage({source:"wf",t:"focus",y:r.top+r.height/2},"*")}
+  const pad=6;ring.style.display="block";
+  ring.style.left=(r.left+scrollX-pad)+"px";ring.style.top=(r.top+scrollY-pad)+"px";ring.style.width=(r.width+2*pad)+"px";ring.style.height=(r.height+2*pad)+"px";
+  ring.style.borderRadius=(Math.min(r.width,r.height)<60?"50px":"16px");
+  if(st.manual||r.width>420){ptr.style.display="none"}else{ptr.style.display="block";ptr.style.left=(r.left+scrollX+r.width/2-12)+"px";ptr.style.top=(r.top+scrollY+r.height+4)+"px"}
+}
+function tourLoop(){tourPlace();if(tourIdx>=0)requestAnimationFrame(tourLoop)}
+function tourGo(i){
+  tourIdx=i;tourSent=-1;tourScrolled=-1;const st=TOUR[i];
+  if(!st){ring.style.display=ptr.style.display="none";return}
+  st.begin&&st.begin();
+  clearInterval(tourTimer);
+  tourTimer=setInterval(()=>{const s2=TOUR[tourIdx];if(s2&&!s2.manual&&s2.done&&tourSent!==tourIdx&&s2.done()){tourSent=tourIdx;parent.postMessage({source:"wf",t:"done",i:tourIdx},"*")}},120);
+  requestAnimationFrame(tourLoop);
+}
+function tourOff(){tourIdx=-1;clearInterval(tourTimer);ring.style.display=ptr.style.display="none"}
+window.addEventListener("message",e=>{
+  const m=e.data;if(!m||m.source!=="story")return;
+  if(m.t==="hello")tourReady();
+  else if(m.t==="goto")tourGo(m.i);
+  else if(m.t==="off")tourOff();
+  else if(m.t==="reset"){tourOff();document.querySelector("[data-act=reset]").click()}
+});
+function tourReady(){parent.postMessage({source:"wf",t:"ready",steps:TOUR.map(x=>({id:x.id,text:x.text,hint:x.hint||"",manual:!!x.manual}))},"*")}
+if(EMBED)tourReady();
+</script>
+</body>
+</html>

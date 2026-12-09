@@ -1,0 +1,1003 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Live shopping question recommendation API",
+  "description": "Recommends the questions a live-shopping viewer should be able to ask with one tap, ranked by their measured effect on add-to-cart and orders, personalised by viewer segment. Backed by a question network graph (products, questions, segments, outcomes) rebuilt by `python -m qrec.pipeline`.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/v1/recommendations": {
+   "post": {
+    "tags": [
+     "core"
+    ],
+    "summary": "Recommendations",
+    "operationId": "recommendations_v1_recommendations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/feedback": {
+   "post": {
+    "tags": [
+     "core"
+    ],
+    "summary": "Feedback",
+    "operationId": "feedback_v1_feedback_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "items": {
+         "$ref": "#/components/schemas/Feedback"
+        },
+        "type": "array",
+        "title": "Events"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/products/ranking": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Product Ranking",
+    "description": "Products ordered by the total importance of their questions (share x not answered by listing x value).",
+    "operationId": "product_ranking_v1_products_ranking_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/products/{item_id}/questions": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Product Questions",
+    "operationId": "product_questions_v1_products__item_id__questions_get",
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Item Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 60,
+       "minimum": 1,
+       "default": 10,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/questions": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Questions",
+    "description": "Which questions drive orders / add-to-cart. Uplift = P(outcome | answered) - P(outcome | not answered), shrunk.",
+    "operationId": "questions_v1_questions_get",
+    "parameters": [
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "value",
+        "order_uplift",
+        "atc_uplift",
+        "n_asks"
+       ],
+       "type": "string",
+       "default": "value",
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "min_asks",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 0,
+       "title": "Min Asks"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/questions/{question_id}": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Question",
+    "operationId": "question_v1_questions__question_id__get",
+    "parameters": [
+     {
+      "name": "question_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Question Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/segments": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Segments",
+    "operationId": "segments_v1_segments_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/segments/{segment}/questions": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Segment Questions",
+    "description": "Best questions for a segment. fit = ask_lift x value (asked more by this segment AND converts it).",
+    "operationId": "segment_questions_v1_segments__segment__questions_get",
+    "parameters": [
+     {
+      "name": "segment",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Segment"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "fit",
+        "ask_lift",
+        "value"
+       ],
+       "type": "string",
+       "default": "fit",
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "min_asks",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 30,
+       "title": "Min Asks"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 50,
+       "default": 10,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/graph": {
+   "get": {
+    "tags": [
+     "graph"
+    ],
+    "summary": "Graph",
+    "description": "Node-link export: products, categories, questions, segments and the edges between them.",
+    "operationId": "graph_v1_graph_get",
+    "parameters": [
+     {
+      "name": "max_products",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100,
+       "title": "Max Products"
+      }
+     },
+     {
+      "name": "min_next",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 20,
+       "title": "Min Next"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/model": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Model",
+    "description": "Active graph version, parameters and the pipeline run report (data quality, evaluation, quality gates).",
+    "operationId": "model_v1_model_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/contracts": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Contracts",
+    "description": "The 9 input datasets the pipeline expects.",
+    "operationId": "contracts_v1_contracts_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/admin/activate/{version}": {
+   "post": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Activate",
+    "description": "Roll forward / back to a stored graph version.",
+    "operationId": "activate_v1_admin_activate__version__post",
+    "parameters": [
+     {
+      "name": "version",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Version"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Feedback": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "user_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Id"
+     },
+     "item_id": {
+      "type": "integer",
+      "title": "Item Id"
+     },
+     "stage": {
+      "type": "string",
+      "enum": [
+       "first",
+       "followup"
+      ],
+      "title": "Stage"
+     },
+     "question_id": {
+      "type": "string",
+      "title": "Question Id"
+     },
+     "event": {
+      "type": "string",
+      "enum": [
+       "impression",
+       "tap",
+       "dismiss"
+      ],
+      "title": "Event"
+     },
+     "position": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Position"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "item_id",
+     "stage",
+     "question_id",
+     "event"
+    ],
+    "title": "Feedback"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Item": {
+    "properties": {
+     "position": {
+      "type": "integer",
+      "title": "Position"
+     },
+     "question_id": {
+      "type": "string",
+      "title": "Question Id"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "ask_share": {
+      "type": "number",
+      "title": "Ask Share"
+     },
+     "segment_fit": {
+      "type": "number",
+      "title": "Segment Fit"
+     },
+     "expected_order_uplift": {
+      "type": "number",
+      "title": "Expected Order Uplift"
+     },
+     "expected_atc_uplift": {
+      "type": "number",
+      "title": "Expected Atc Uplift"
+     },
+     "confidence": {
+      "type": "number",
+      "title": "Confidence",
+      "description": "P(order uplift > 0)"
+     },
+     "answered_by_listing": {
+      "type": "boolean",
+      "title": "Answered By Listing"
+     },
+     "evidence": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Evidence"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reasons"
+     }
+    },
+    "type": "object",
+    "required": [
+     "position",
+     "question_id",
+     "text",
+     "label",
+     "score",
+     "ask_share",
+     "segment_fit",
+     "expected_order_uplift",
+     "expected_atc_uplift",
+     "confidence",
+     "answered_by_listing",
+     "evidence",
+     "reasons"
+    ],
+    "title": "Item"
+   },
+   "Profile": {
+    "properties": {
+     "orders_365d": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Orders 365D",
+      "examples": [
+       0
+      ]
+     },
+     "avg_order_value": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Avg Order Value",
+      "examples": [
+       60000
+      ]
+     },
+     "age": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 120.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Age"
+     },
+     "gender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gender"
+     },
+     "city_tier": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City Tier"
+     }
+    },
+    "type": "object",
+    "title": "Profile",
+    "description": "Optional explicit profile (used instead of the stored profile of user_id)."
+   },
+   "RecRequest": {
+    "properties": {
+     "item_id": {
+      "type": "integer",
+      "title": "Item Id",
+      "examples": [
+       1000001
+      ]
+     },
+     "stage": {
+      "type": "string",
+      "enum": [
+       "first",
+       "followup"
+      ],
+      "title": "Stage",
+      "description": "first = viewer tapped Tanya; followup = after the host pinned the product",
+      "default": "first"
+     },
+     "user_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Id",
+      "description": "viewer id; their stored profile segments personalise the ranking"
+     },
+     "profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Profile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "asked": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Asked",
+      "description": "question_ids this viewer already asked about this product (oldest first)"
+     },
+     "seen": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Seen",
+      "description": "question_ids this viewer already saw answered in chat (not offered again)"
+     },
+     "k": {
+      "type": "integer",
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "K",
+      "default": 3
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "impact",
+       "gap",
+       "popularity"
+      ],
+      "title": "Mode",
+      "default": "impact"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item_id"
+    ],
+    "title": "RecRequest"
+   },
+   "RecResponse": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model_version": {
+      "type": "string",
+      "title": "Model Version"
+     },
+     "item_id": {
+      "type": "integer",
+      "title": "Item Id"
+     },
+     "stage": {
+      "type": "string",
+      "title": "Stage"
+     },
+     "mode": {
+      "type": "string",
+      "title": "Mode"
+     },
+     "viewer_segments": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Viewer Segments"
+     },
+     "segment_source": {
+      "type": "string",
+      "title": "Segment Source"
+     },
+     "show_after_s": {
+      "type": "integer",
+      "title": "Show After S"
+     },
+     "hide_after_s": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hide After S"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/Item"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "latency_ms": {
+      "type": "number",
+      "title": "Latency Ms"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model_version",
+     "item_id",
+     "stage",
+     "mode",
+     "viewer_segments",
+     "segment_source",
+     "show_after_s",
+     "hide_after_s",
+     "items",
+     "latency_ms"
+    ],
+    "title": "RecResponse"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

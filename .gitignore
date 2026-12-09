@@ -1,0 +1,41 @@
+# --- credentials & secrets (never commit) ---
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*service_account*.json
+*service-account*.json
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+client_secret*.json
+
+# --- raw screenshots / downloads (may contain credentials or personal data) ---
+drive-download-*
+*.zip
+screenshots/
+
+# --- internal planning notes (kept locally, not published) ---
+design/mart_gap_analysis.md
+design/analysis_plan.md
+design/data_requirements.md
+design/product_concept.md
+research/storybrand_framework.md
+
+# --- generated data (rebuild with: python -m qrec.pipeline) ---
+*.db
+*.db-shm
+*.db-wal
+data/qrec_unmapped_questions.csv
+data/exports/
+exports/
+
+# --- python / tooling ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
