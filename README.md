@@ -143,6 +143,8 @@ cd .. && pytest -q                               # 16 tests (about 25 s)
 
 ### Open the HTML story and demo
 
+**Live:** https://ilhamzul.github.io/Live-Shopping-Question-Network-Graph/ (GitHub Pages)
+
 The story page embeds the demo in an iframe, so serve the folder over HTTP:
 
 ```bash
